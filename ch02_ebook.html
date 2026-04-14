@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>บทที่ 2 — ประโยคเปิดคลิปที่ทำให้ผู้ชมหยุดนิ้ว</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600&family=Noto+Serif+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --accent: #C0392B;
+    --accent-soft: #F9ECEB;
+    --text: #1A1A18;
+    --text-2: #4A4A45;
+    --text-3: #888880;
+    --border: #E8E8E2;
+    --highlight: #FFF8E1;
+    --tag-bg: #F1EFE8;
+    --serif: 'Noto Serif Thai', serif;
+    --sans: 'Sarabun', sans-serif;
+    --max: 680px;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    padding: 48px 20px 40px;
+    max-width: var(--max);
+    margin: 0 auto;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 48px;
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text);
+    margin-bottom: 24px;
+  }
+
+  .hero-opener {
+    font-size: 18px;
+    line-height: 1.9;
+    color: var(--text-2);
+    font-style: italic;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+    margin-bottom: 24px;
+  }
+
+  .hero-body {
+    font-size: 16px;
+    color: var(--text-2);
+    line-height: 1.85;
+  }
+
+  /* ====== SECTION HEADERS ====== */
+  .section {
+    margin-bottom: 56px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(20px, 4vw, 24px);
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+    line-height: 1.4;
+  }
+
+  .section-body {
+    font-size: 16px;
+    color: var(--text-2);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  .section-body strong {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  /* ====== PULLQUOTE ====== */
+  .pullquote {
+    background: var(--highlight);
+    border-left: 4px solid #F0A500;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 20px;
+    margin: 24px 0;
+    font-size: 16px;
+    color: var(--text-2);
+    font-style: italic;
+    line-height: 1.8;
+  }
+
+  /* ====== PULL STAT ====== */
+  .stat-block {
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin: 32px 0;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* ====== FORCE CARDS (replaces tables) ====== */
+  .force-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  @media (max-width: 480px) {
+    .force-grid { grid-template-columns: 1fr; }
+  }
+
+  .force-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    border-top: 3px solid var(--accent);
+  }
+
+  .force-card-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .force-card-why {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .force-card-example {
+    font-size: 13px;
+    background: var(--tag-bg);
+    border-radius: 8px;
+    padding: 10px 12px;
+    color: var(--text);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ====== HOOK TYPE SECTIONS ====== */
+  .hook-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .hook-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 50%;
+    margin-bottom: 12px;
+  }
+
+  .hook-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .hook-desc {
+    font-size: 15px;
+    color: var(--text-2);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .hook-formula {
+    background: var(--tag-bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-bottom: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  .hook-formula span {
+    color: var(--accent);
+  }
+
+  .example-list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .example-list li {
+    font-size: 14px;
+    color: var(--text);
+    background: #F8F8F5;
+    border-radius: 8px;
+    padding: 10px 14px;
+    line-height: 1.7;
+    border-left: 2px solid var(--border);
+  }
+
+  .example-list li strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .hook-tip {
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-3);
+    line-height: 1.7;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ====== NICHE TABLE ====== */
+  .niche-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .niche-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .niche-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .niche-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .niche-items {
+    font-size: 13px;
+    color: var(--text-3);
+    line-height: 1.6;
+  }
+
+  /* ====== COMPARISON ====== */
+  .compare-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  @media (max-width: 420px) {
+    .compare-block { grid-template-columns: 1fr; }
+  }
+
+  .compare-card {
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .compare-card.weak {
+    background: #F9F9F7;
+    border: 1px solid var(--border);
+  }
+
+  .compare-card.strong {
+    background: var(--accent-soft);
+    border: 1px solid #E8C0BC;
+  }
+
+  .compare-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--text-3);
+  }
+
+  .compare-card.strong .compare-label {
+    color: var(--accent);
+  }
+
+  .compare-item {
+    font-size: 13px;
+    color: var(--text-2);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.6;
+  }
+
+  .compare-card.strong .compare-item {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .compare-item:last-child {
+    border-bottom: none;
+  }
+
+  /* ====== MISTAKE CARDS ====== */
+  .mistake-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .mistake-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  @media (max-width: 480px) {
+    .mistake-card { grid-template-columns: 1fr; }
+  }
+
+  .mistake-name {
+    padding: 14px 16px;
+    border-right: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    background: #F9F9F7;
+  }
+
+  @media (max-width: 480px) {
+    .mistake-name { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  .mistake-fix {
+    padding: 14px 16px;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  .mistake-fix .fix-label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #1D9E75;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* ====== CASE STUDY ====== */
+  .case-study {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin: 28px 0;
+  }
+
+  .case-header {
+    background: var(--text);
+    color: #fff;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .case-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  @media (max-width: 480px) {
+    .case-row { grid-template-columns: 1fr; }
+  }
+
+  .case-col {
+    padding: 20px;
+  }
+
+  .case-col:first-child {
+    border-right: 1px solid var(--border);
+  }
+
+  @media (max-width: 480px) {
+    .case-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+
+  .case-col-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    margin-bottom: 8px;
+  }
+
+  .case-hook {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-style: italic;
+  }
+
+  .case-result {
+    font-size: 22px;
+    font-family: var(--serif);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .case-result.low { color: var(--text-3); }
+  .case-result.high { color: var(--accent); }
+
+  .case-note {
+    font-size: 12px;
+    color: var(--text-3);
+    line-height: 1.5;
+  }
+
+  /* ====== ACTION PLAN ====== */
+  .action-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .action-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .action-step:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .step-content {
+    flex: 1;
+  }
+
+  .step-what {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 3px;
+  }
+
+  .step-how {
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.6;
+  }
+
+  /* ====== SUMMARY CLOSER ====== */
+  .closer {
+    background: var(--text);
+    color: #F8F8F5;
+    border-radius: var(--radius);
+    padding: 32px 24px;
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  .closer-quote {
+    font-family: var(--serif);
+    font-size: clamp(20px, 4.5vw, 26px);
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+
+  .closer-body {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.85;
+    margin-bottom: 24px;
+  }
+
+  .closer-cta {
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    font-style: italic;
+  }
+
+  /* ====== DIVIDER ====== */
+  .divider {
+    border: none;
+    height: 1px;
+    background: var(--border);
+    margin: 48px 0;
+  }
+
+  /* ====== FORMULA BOX ====== */
+  .formula-box {
+    background: var(--highlight);
+    border: 1px solid #F0CC6E;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin: 24px 0;
+    text-align: center;
+  }
+
+  .formula-text {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: #7A5200;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .formula-examples {
+    font-size: 14px;
+    color: var(--text-2);
+    line-height: 1.8;
+    text-align: left;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #F0CC6E;
+  }
+
+  /* ====== HOOK EXAMPLE INLINE ====== */
+  .inline-example {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  .text-muted {
+    font-size: 14px;
+    color: var(--text-3);
+  }
+
+  /* ====== PRODUCT MATCH TABLE ====== */
+  .match-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 20px 0;
+  }
+
+  .match-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .match-product {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .match-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .tag {
+    font-size: 12px;
+    background: var(--tag-bg);
+    color: var(--text-2);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .tag.accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="chapter-tag">บทที่ 2</div>
+  <h1>ประโยคเปิดคลิปที่ทำให้ผู้ชมหยุดนิ้วและดูต่อ</h1>
+  <div class="hero-opener">
+    คลิปดีแค่ไหนก็ไม่มีค่า<br>
+    ถ้าคนเลื่อนผ่านใน 2 วินาทีแรก
+  </div>
+  <div class="hero-body">
+    ตั้งใจทำภาพ ตัดต่อดี ใส่เสียงเพราะ เขียนแคปชันยาวอย่างตั้งใจ แต่พอโพสต์จริง ยอดวิวกลับเงียบ<br><br>
+    ไม่ใช่เพราะสินค้าคุณไม่ดี ไม่ใช่เพราะช่องคุณไม่มีอนาคต<br><br>
+    แต่เพราะ <strong>ประโยคแรกของคุณยังไม่แรงพอจะหยุดนิ้วคน</strong>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SECTION: Hook คืออะไร -->
+  <div class="section">
+    <h2 class="section-title">Hook คืออะไร และทำไมมันชี้ชะตาคลิปทั้งคลิป</h2>
+    <div class="section-body">
+      คำว่า <strong>Hook</strong> (ฮุก) แปลตรงตัวได้ว่า "ตะขอ" — คือประโยคเปิดคลิปที่ใช้เกี่ยวความสนใจของคนดูไว้ตั้งแต่วินาทีแรก
+    </div>
+    <div class="section-body">
+      ถ้าไม่มี Hook ต่อให้เนื้อหาข้างในดีแค่ไหน คนก็ไม่อยู่ฟัง เหมือนคุณมีของดีอยู่เต็มร้าน แต่ไม่มีใครยอมเดินเข้าประตู
+    </div>
+    <div class="pullquote">
+      "คลิปนี้เกี่ยวอะไรกับฉัน และฉันควรเสียเวลาให้มันไหม?"<br>
+      <span class="text-muted">— คำถามที่คนดูถามในใจตลอดเวลา</span>
+    </div>
+    <div class="section-body">
+      Hook ที่ดีต้องตอบคำถามนี้ทันที ไม่ใช่ตอบแบบอ้อมๆ แต่ตอบแบบแทงเข้าไปตรงกลางใจคนดู
+    </div>
+    <div class="compare-block">
+      <div class="compare-card weak">
+        <div class="compare-label">Hook อ่อน</div>
+        <div class="compare-item">"สวัสดีค่ะ วันนี้จะมารีวิวครีมตัวหนึ่ง"</div>
+      </div>
+      <div class="compare-card strong">
+        <div class="compare-label">Hook แรง</div>
+        <div class="compare-item">"หน้าคล้ำจากแดด แต่ไม่อยากจ่ายแพง ลองตัวนี้ก่อน"</div>
+      </div>
+    </div>
+    <div class="section-body text-muted">ความต่างไม่ได้อยู่ที่ข้อมูล ความต่างอยู่ที่การเปิดประตูให้ถูกบาน</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: 3 วินาที -->
+  <div class="section">
+    <h2 class="section-title">3 วินาทีแรกคือสนามรบที่แท้จริง</h2>
+    <div class="section-body">
+      ระบบ TikTok จะดูตั้งแต่ต้นว่าคนหยุดดูไหม และดูต่อไหม ถ้าคลิปคุณเริ่มต้นอ่อน คนก็เลื่อน เมื่อคนเลื่อนเร็ว ระบบก็เรียนรู้ทันทีว่าคลิปนี้ไม่น่าดึงดูด
+    </div>
+    <div class="section-body">
+      <strong>อย่าเริ่มจากคำถามว่า "ฉันอยากพูดอะไร"</strong><br>
+      ให้เริ่มจากคำถามว่า "คนดูต้องได้ยินประโยคไหนถึงจะหยุดก่อน"
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: 4 แรงดึง -->
+  <div class="section">
+    <h2 class="section-title">Hook ที่ดีต้องมี 1 ใน 4 แรงดึงนี้</h2>
+    <div class="section-body">
+      เมื่อเลือกแรงดึงได้แล้ว คำพูดจะตามมาเองง่ายขึ้นมาก
+    </div>
+    <div class="force-grid">
+      <div class="force-card">
+        <div class="force-card-label">ปัญหา</div>
+        <div class="force-card-why">คนรู้สึกว่า "นี่คือเรื่องของฉัน"</div>
+        <div class="force-card-example">"ถ้าคุณนอนดึกแล้วสิวขึ้นง่าย ฟังตรงนี้"</div>
+      </div>
+      <div class="force-card">
+        <div class="force-card-label">ผลลัพธ์</div>
+        <div class="force-card-why">คนอยากรู้ว่าได้อะไร</div>
+        <div class="force-card-example">"แค่เปลี่ยนสิ่งนี้ ยอดคลิกตะกร้าดีขึ้นทันที"</div>
+      </div>
+      <div class="force-card">
+        <div class="force-card-label">ความสงสัย</div>
+        <div class="force-card-why">คนค้างคาใจ อยากรู้ต่อ</div>
+        <div class="force-card-example">"ของชิ้นนี้ดูธรรมดา แต่ทำไมคนซื้อซ้ำเยอะมาก"</div>
+      </div>
+      <div class="force-card">
+        <div class="force-card-label">กลัวพลาด</div>
+        <div class="force-card-why">คนไม่อยากเสียโอกาส</div>
+        <div class="force-card-example">"อย่าเพิ่งซื้อแบบนี้ ถ้ายังไม่รู้ 1 ข้อนี้"</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: 10 แบบ Hook -->
+  <div class="section">
+    <h2 class="section-title">ประโยคเปิด 10 แบบ ที่ใช้ได้จริง</h2>
+    <div class="section-body">
+      คุณไม่จำเป็นต้องใช้ทั้งหมด แต่คุณควรมีไว้ในมือ เหมือนนักรบมีอาวุธหลายชิ้น
+    </div>
+
+    <!-- Hook 1 -->
+    <div class="hook-block">
+      <div class="hook-num">1</div>
+      <div class="hook-title">แบบชี้ปัญหาให้ตรงที่สุด</div>
+      <div class="hook-desc">คนจะหยุดเมื่อได้ยินปัญหาที่ตัวเองกำลังเจออยู่ สมองจะรู้สึกทันทีว่า "นี่เกี่ยวกับฉัน"</div>
+      <div class="hook-formula">สูตร: <span>ถ้าคุณ...</span> + ปัญหา + <span>ฟังต่อ</span></div>
+      <ul class="example-list">
+        <li>"ถ้าคุณผิวแห้งจนแต่งหน้าไม่ติด ฟังตรงนี้"</li>
+        <li>"บ้านไหนมีคราบมันตรงเตา ต้องดูอันนี้"</li>
+        <li>"ใครที่กำลังนอนน้อยแล้วตาโทรม อย่าเลื่อน"</li>
+      </ul>
+      <div class="hook-tip">เหมาะมากกับสินค้าที่แก้ปัญหาเฉพาะจุด เช่น สิว ผมร่วง บ้านรก กลิ่นอับ</div>
+    </div>
+
+    <!-- Hook 2 -->
+    <div class="hook-block">
+      <div class="hook-num">2</div>
+      <div class="hook-title">แบบพูดผลลัพธ์ก่อน</div>
+      <div class="hook-desc">บางครั้งคนไม่ได้อยากฟังปัญหา เขาอยากรู้ว่า "แล้วฉันจะได้อะไร"</div>
+      <ul class="example-list">
+        <li>"อยากให้ผิวดูใสขึ้น แต่ไม่อยากหลายขั้นตอน ลองตัวนี้"</li>
+        <li>"แค่เปลี่ยนหวี ผมฉันพันกันน้อยลงมาก"</li>
+        <li>"หลังใช้ตัวนี้ 7 วัน ผิวดูเรียบขึ้นแบบเห็นได้"</li>
+      </ul>
+      <div class="hook-tip">อย่าพูดเกินจริง ถ้าคนรู้สึกว่าเว่อร์ เขาจะเลื่อนหนี — พูดให้จริง พูดให้เห็นภาพ</div>
+    </div>
+
+    <!-- Hook 3 -->
+    <div class="hook-block">
+      <div class="hook-num">3</div>
+      <div class="hook-title">แบบห้ามเลื่อน</div>
+      <div class="hook-desc">คำสั่งตรงๆ มีพลัง ถ้ามันมาพร้อมเหตุผลที่แรงพอ</div>
+      <ul class="example-list">
+        <li>"อย่าเพิ่งเลื่อน ถ้าคุณกำลังหาครีมทาผิวราคาไม่แรง"</li>
+        <li>"หยุดก่อน ก่อนคุณจะซื้อชั้นวางจานแบบนี้"</li>
+        <li>"ดูอันนี้ก่อนค่อยตัดสินใจซื้อหมอนเพื่อสุขภาพ"</li>
+      </ul>
+      <div class="hook-tip">สร้างความรู้สึกว่าคนดูอาจกำลังพลาดอะไรบางอย่างถ้าเลื่อนผ่าน</div>
+    </div>
+
+    <!-- Hook 4 -->
+    <div class="hook-block">
+      <div class="hook-num">4</div>
+      <div class="hook-title">แบบเปิดด้วยความลับหรือของที่คนยังไม่รู้</div>
+      <div class="hook-desc">มนุษย์แพ้ทางคำว่า "ไม่เคยรู้" เสมอ — มันกระตุ้นความอยากรู้อยากเห็นทันที</div>
+      <ul class="example-list">
+        <li>"มีเรื่องหนึ่งที่คนส่วนใหญ่ไม่รู้เกี่ยวกับกันแดด"</li>
+        <li>"ของชิ้นนี้คนไม่ค่อยพูดถึง แต่ช่วยให้โต๊ะเป็นระเบียบมาก"</li>
+        <li>"หลายคนใช้เซรั่มผิดมาตลอด เลยไม่เห็นผล"</li>
+      </ul>
+      <div class="hook-tip">ถ้าเปิดด้วยคำว่า "ความลับ" เนื้อหาต่อจากนั้นต้องมีของจริง ไม่อย่างนั้นคนจะรู้สึกว่าพาดหัวเกินจริง</div>
+    </div>
+
+    <!-- Hook 5 -->
+    <div class="hook-block">
+      <div class="hook-num">5</div>
+      <div class="hook-title">แบบเปรียบเทียบก่อนและหลัง</div>
+      <div class="hook-desc">คนชอบการเปลี่ยนแปลง เพราะมันทำให้ผลลัพธ์จับต้องได้</div>
+      <ul class="example-list">
+        <li>"ก่อนใช้ผมฟูมาก หลังใช้หวีตัวนี้ดูเรียบขึ้นชัด"</li>
+        <li>"จากลิ้นชักรกทุกวัน กลายเป็นหยิบอะไรก็เจอ"</li>
+        <li>"เมื่อก่อนล้างจานทีไรเลอะทั้งเคาน์เตอร์ ตอนนี้จบในที่เดียว"</li>
+      </ul>
+      <div class="hook-tip">เหมาะมากกับสินค้าที่โชว์ภาพได้ เช่น ของใช้ในบ้าน สกินแคร์ อุปกรณ์จัดระเบียบ</div>
+    </div>
+
+    <!-- Hook 6 -->
+    <div class="hook-block">
+      <div class="hook-num">6</div>
+      <div class="hook-title">แบบเล่าเรื่องสั้นที่มีแรงกระแทก</div>
+      <div class="hook-desc">คนไม่ได้หยุดแค่เพราะข้อมูล คนหยุดเพราะเรื่องเล่า ถ้าเปิดด้วยเหตุการณ์สั้นๆ ที่คนเห็นภาพได้ เขาจะอยากรู้ต่อว่าเกิดอะไรขึ้น</div>
+      <ul class="example-list">
+        <li>"เมื่อเช้าฉันเกือบโยนของชิ้นนี้ทิ้ง แต่พอลองอีกวิธี ทุกอย่างเปลี่ยนเลย"</li>
+        <li>"ฉันเคยคิดว่าของถูกไม่ดี จนกระทั่งเจอตัวนี้"</li>
+        <li>"ตอนแรกนึกว่าเป็นของก๊องแก๊ง แต่ใช้จริงแล้วเกินราคา"</li>
+      </ul>
+      <div class="hook-tip">ดีมากถ้าช่องคุณอยากดูมีชีวิต ไม่แข็ง ไม่เหมือนอ่านสคริปต์ขายของตรงๆ</div>
+    </div>
+
+    <!-- Hook 7 -->
+    <div class="hook-block">
+      <div class="hook-num">7</div>
+      <div class="hook-title">แบบเจาะคนกลุ่มเดียวให้ชัด</div>
+      <div class="hook-desc">เมื่อคุณพูดกับทุกคน คุณจะไม่โดนใจใครเลย แต่ถ้าคุณเรียกชื่อกลุ่มคนชัดๆ คนกลุ่มนั้นจะรู้สึกว่าคลิปนี้ทำมาเพื่อเขา</div>
+      <ul class="example-list">
+        <li>"ใครที่เป็นแม่บ้านและเบื่อห้องครัวรก ต้องดู"</li>
+        <li>"คนอยู่หอที่มีพื้นที่น้อย ฟังทางนี้"</li>
+        <li>"สายชอบบ้านเรียบๆ น่าจะชอบชั้นวางอันนี้"</li>
+      </ul>
+      <div class="hook-tip">ช่วยให้ Niche ของช่องชัดขึ้นด้วย เพราะระบบจะเริ่มเข้าใจว่าคลิปคุณเหมาะกับคนแบบไหน</div>
+    </div>
+
+    <!-- Hook 8 -->
+    <div class="hook-block">
+      <div class="hook-num">8</div>
+      <div class="hook-title">แบบตั้งคำถามที่แทงใจ</div>
+      <div class="hook-desc">คำถามที่ดีต้องเป็นคำถามที่คนฟังแล้วตอบในใจทันที คำถามที่ดีจะเปิดประตูอารมณ์ และเมื่ออารมณ์เปิด คนจะพร้อมฟังคำตอบต่อ</div>
+      <ul class="example-list">
+        <li>"เคยไหม แต่งหน้าแล้วเป็นคราบตั้งแต่ยังไม่เที่ยง"</li>
+        <li>"ทำไมทาครีมทุกวัน แต่ผิวยังดูแห้งอยู่"</li>
+        <li>"คุณเป็นเหมือนฉันไหม ซื้อกล่องจัดของมาแล้วก็ยังรกอยู่ดี"</li>
+      </ul>
+    </div>
+
+    <!-- Hook 9 -->
+    <div class="hook-block">
+      <div class="hook-num">9</div>
+      <div class="hook-title">แบบบอกจำนวนชัดๆ</div>
+      <div class="hook-desc">ตัวเลขทำให้คลิปดูจับต้องได้ ดูเป็นรูปธรรม และสร้างความรู้สึกว่ามีอะไรให้เอากลับไปใช้จริง คนดูรู้ว่าดูแล้วจะได้อะไร และจะจบเมื่อไร</div>
+      <ul class="example-list">
+        <li>"3 ประโยคเปิดคลิปที่ช่วยให้คนหยุดดูง่ายขึ้น"</li>
+        <li>"2 เหตุผลที่ฉันซื้อชั้นวางอันนี้ซ้ำ"</li>
+        <li>"1 ข้อที่ต้องรู้ก่อนซื้อสเปรย์ฉีดผม"</li>
+      </ul>
+    </div>
+
+    <!-- Hook 10 -->
+    <div class="hook-block">
+      <div class="hook-num">10</div>
+      <div class="hook-title">แบบสวนความเชื่อเดิม</div>
+      <div class="hook-desc">ถ้าคุณพูดในสิ่งที่คนเชื่ออยู่แล้ว คนจะไม่หยุด แต่ถ้าคุณพูดสวนอย่างมีเหตุผล คนจะสะดุดทันที</div>
+      <ul class="example-list">
+        <li>"ไม่จริงเสมอไปที่ของแพงจะใช้ดีกว่า"</li>
+        <li>"สิ่งที่หลายคนคิดผิดเกี่ยวกับกันแดดราคาหลักร้อย"</li>
+        <li>"ปัญหาไม่ได้อยู่ที่ผิวคุณ แต่อยู่ที่คุณเลือกเนื้อครีมผิด"</li>
+      </ul>
+      <div class="hook-tip">มีพลังมาก แต่ต้องใช้ด้วยความรับผิดชอบ ถ้าสวนแบบไม่มีเหตุผลรองรับ คนจะรู้สึกต่อต้านทันที</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: เลือก Hook ให้เหมาะสินค้า -->
+  <div class="section">
+    <h2 class="section-title">วิธีเลือก Hook ให้เหมาะกับสินค้าที่คุณขาย</h2>
+    <div class="section-body">ให้คิดง่ายๆ ว่าสินค้าของคุณอยู่ใน 1 จาก 4 กลุ่มนี้</div>
+    <div class="match-list">
+      <div class="match-card">
+        <div class="match-product">สินค้าแก้ปัญหา — สิว ผมร่วง คราบสกปรก</div>
+        <div class="match-tags">
+          <span class="tag accent">แบบชี้ปัญหา</span>
+          <span class="tag accent">แบบห้ามเลื่อน</span>
+          <span class="tag accent">แบบตั้งคำถาม</span>
+          <span class="tag">คนต้องการ: หนีปัญหา</span>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="match-product">สินค้าเสริมความสวย — ครีม เซรั่ม เสื้อผ้า</div>
+        <div class="match-tags">
+          <span class="tag accent">แบบผลลัพธ์</span>
+          <span class="tag accent">แบบก่อน-หลัง</span>
+          <span class="tag accent">แบบสวนความเชื่อ</span>
+          <span class="tag">คนต้องการ: ผลลัพธ์ที่เห็นได้</span>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="match-product">สินค้าความสะดวก — อุปกรณ์จัดบ้าน ของใช้ครัว</div>
+        <div class="match-tags">
+          <span class="tag accent">แบบเล่าเรื่อง</span>
+          <span class="tag accent">แบบเปรียบเทียบ</span>
+          <span class="tag accent">แบบจำนวนชัดๆ</span>
+          <span class="tag">คนต้องการ: ชีวิตง่ายขึ้น</span>
+        </div>
+      </div>
+      <div class="match-card">
+        <div class="match-product">สินค้าน่าซื้อเพราะคุ้ม — ของถูกและดี ของไวรัล</div>
+        <div class="match-tags">
+          <span class="tag accent">แบบห้ามเลื่อน</span>
+          <span class="tag accent">แบบความลับ</span>
+          <span class="tag accent">แบบเจาะกลุ่ม</span>
+          <span class="tag">คนต้องการ: ไม่พลาดของดี</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-body" style="margin-top: 24px;">ตัวอย่างเปรียบเทียบชัดๆ:</div>
+
+    <div class="compare-block" style="margin-bottom: 12px;">
+      <div class="compare-card weak">
+        <div class="compare-label">อย่าพูดแบบนี้</div>
+        <div class="compare-item">"วันนี้จะมารีวิวโฟมล้างหน้าที่ชอบค่ะ"</div>
+      </div>
+      <div class="compare-card strong">
+        <div class="compare-label">พูดแบบนี้แทน</div>
+        <div class="compare-item">"ถ้าคุณล้างหน้าแล้วสิวยังขึ้นซ้ำๆ ลองหยุดดู 10 วินาที"</div>
+      </div>
+    </div>
+    <div class="compare-block" style="margin-bottom: 12px;">
+      <div class="compare-card weak">
+        <div class="compare-label">อ่อนเกินไป</div>
+        <div class="compare-item">"นี่คือชั้นวางที่ฉันเพิ่งซื้อมา"</div>
+      </div>
+      <div class="compare-card strong">
+        <div class="compare-label">แรงกว่ามาก</div>
+        <div class="compare-item">"คนอยู่หอที่ของเต็มห้อง น่าจะชอบสิ่งนี้"</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: Niche -->
+  <div class="section">
+    <h2 class="section-title">Niche คืออะไร และทำไมมันช่วยให้ Hook คุณแรงขึ้น</h2>
+    <div class="section-body">
+      <strong>Niche</strong> (ไนช์) คือกลุ่มเนื้อหาเฉพาะทางของช่อง — ยิ่ง Niche ชัด คุณยิ่งเขียน Hook ได้ง่าย เพราะคุณรู้ว่ากำลังพูดกับใคร
+    </div>
+    <div class="compare-block">
+      <div class="compare-card weak">
+        <div class="compare-label">Niche กว้าง</div>
+        <div class="compare-item">"ใครกำลังหาของดีอยู่ต้องดู"</div>
+      </div>
+      <div class="compare-card strong">
+        <div class="compare-label">Niche ชัด</div>
+        <div class="compare-item">"คนอยู่คอนโดครัวเล็ก ถ้ายังไม่มีอันนี้ ชีวิตเหนื่อยเกินจำเป็น"</div>
+      </div>
+    </div>
+    <div class="section-body" style="margin-top: 20px;">ตัวอย่าง Niche ยอดนิยมใน TikTok Shop ไทย:</div>
+    <div class="niche-grid">
+      <div class="niche-row"><div class="niche-icon">✨</div><div><div class="niche-name">สกินแคร์และความงาม</div><div class="niche-items">ครีม เซรั่ม ที่ล้างหน้า กันแดด</div></div></div>
+      <div class="niche-row"><div class="niche-icon">🏠</div><div><div class="niche-name">ของใช้ในบ้าน</div><div class="niche-items">กล่องเก็บของ เครื่องครัว อุปกรณ์จัดระเบียบ</div></div></div>
+      <div class="niche-row"><div class="niche-icon">💪</div><div><div class="niche-name">สุขภาพและฟิตเนส</div><div class="niche-items">อาหารเสริม อุปกรณ์ออกกำลังกาย</div></div></div>
+      <div class="niche-row"><div class="niche-icon">👗</div><div><div class="niche-name">แฟชั่นราคาประหยัด</div><div class="niche-items">เสื้อผ้า กระเป๋า เครื่องประดับ</div></div></div>
+      <div class="niche-row"><div class="niche-icon">👶</div><div><div class="niche-name">แม่และเด็ก</div><div class="niche-items">ของเล่นเด็ก ผลิตภัณฑ์เด็กอ่อน</div></div></div>
+      <div class="niche-row"><div class="niche-icon">📱</div><div><div class="niche-name">เทคโนโลยีและอุปกรณ์</div><div class="niche-items">เคสโทรศัพท์ หูฟัง อุปกรณ์เสริม</div></div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: Hook ต้องชัด ไม่ต้องฉลาด -->
+  <div class="section">
+    <h2 class="section-title">Hook ที่ดีไม่จำเป็นต้องฉลาด แต่ต้องชัด</h2>
+    <div class="section-body">มือใหม่ชอบพยายามแต่งประโยคให้คม ให้ลึก ให้ดูเก่ง จนสุดท้ายคนฟังไม่รู้ว่าคลิปนี้จะพูดเรื่องอะไร</div>
+    <div class="compare-block">
+      <div class="compare-card weak">
+        <div class="compare-label">อ่อน — ไม่ชัด</div>
+        <div class="compare-item">"มีเรื่องอยากมาแชร์ค่ะ"</div>
+        <div class="compare-item">"วันนี้มีของน่าสนใจมาก"</div>
+        <div class="compare-item">"หลายคนอาจยังไม่รู้"</div>
+      </div>
+      <div class="compare-card strong">
+        <div class="compare-label">แรง — ชัดกว่า</div>
+        <div class="compare-item">"ถ้าคุณกำลังหาครีมทาผิวที่ไม่เหนอะ ลองดูตัวนี้"</div>
+        <div class="compare-item">"ของชิ้นนี้ช่วยให้ห้องน้ำเป็นระเบียบขึ้นทันที"</div>
+        <div class="compare-item">"หลายคนทากันแดดน้อยเกินไป เลยคิดว่าใช้แล้วไม่เห็นผล"</div>
+      </div>
+    </div>
+    <div class="pullquote">คุณไม่ต้องดูฉลาด คุณต้องทำให้คนดูเข้าใจเร็ว นั่นสำคัญกว่าเสมอ</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: สูตรมือใหม่ -->
+  <div class="section">
+    <h2 class="section-title">สูตรเขียน Hook แบบง่ายที่สุดสำหรับมือใหม่</h2>
+    <div class="formula-box">
+      <div class="formula-text">กลุ่มคนดู + ปัญหาหรือเป้าหมาย + คำชวนให้ดูต่อ</div>
+      <div class="formula-examples">
+        ตัวอย่าง:<br>
+        • "สาวผิวแห้งที่แต่งหน้าไม่ติด <strong>ลองฟังอันนี้ก่อน</strong>"<br>
+        • "คนอยู่หอที่มีของเต็มโต๊ะ <strong>ต้องดูตัวช่วยนี้</strong>"<br>
+        • "ใครอยากให้ผมดูมีน้ำหนักขึ้น โดยไม่ต้องเซ็ตนาน <strong>ดูต่อ</strong>"
+      </div>
+    </div>
+    <div class="section-body">สูตรนี้ไม่หวือหวา แต่ใช้ได้จริง พอคุณใช้ไปสัก 20–30 คลิป คุณจะเริ่มจับทางตัวเองได้ว่าคนดูของช่องคุณตอบสนองกับคำพูดแบบไหนมากที่สุด</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: 7 ข้อผิดพลาด -->
+  <div class="section">
+    <h2 class="section-title">ข้อผิดพลาด 7 อย่างที่ทำให้ Hook ไม่ทำงาน</h2>
+    <div class="mistake-list">
+      <div class="mistake-card">
+        <div class="mistake-name">เปิดด้วยการทักทายยาว</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>เข้าเรื่องทันที — คนยังไม่สนใจคุณพอ</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">พูดกว้างเกินไป</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>เจาะปัญหาหรือกลุ่มให้ชัด</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">เว่อร์เกินจริง</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>ใช้ผลลัพธ์ที่จับต้องได้ — คนไม่เชื่อจะเลื่อนหนี</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">พูดช้าเกินไป</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>ตัดคำที่ไม่จำเป็นออก — คนเลื่อนก่อนฟังจบ</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">ใช้คำสวยแต่ไม่สื่อสาร</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>ใช้ภาษาธรรมดา ฟังแล้วงงเขาจะไม่รอ</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">เปิดไม่ตรงกับเนื้อหา</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>ให้เนื้อหาส่งต่อจาก Hook จริง ไม่อย่างนั้นคนรู้สึกโดนหลอก</div>
+      </div>
+      <div class="mistake-card">
+        <div class="mistake-name">ใช้แบบเดิมทุกคลิป</div>
+        <div class="mistake-fix"><span class="fix-label">วิธีแก้</span><br>สลับรูปแบบ Hook บ้าง คนดูเริ่มชินได้</div>
+      </div>
+    </div>
+    <div class="pullquote">Hook ไม่ได้มีหน้าที่ "ทำให้ดูเก่ง" มันมีหน้าที่ "ทำให้คนอยู่ต่อ"</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: ใช้ AI -->
+  <div class="section">
+    <h2 class="section-title">วิธีใช้ AI ช่วยคิด Hook แบบไม่ตัน</h2>
+    <div class="section-body">อย่าสั่งกว้างๆ ว่า "ช่วยคิดประโยคเปิดคลิปขายของให้หน่อย" — คำสั่งแบบนั้นมักได้คำตอบที่กว้างและธรรมดา</div>
+    <div class="pullquote">
+      "ช่วยคิด Hook เปิดคลิป TikTok 20 แบบ สำหรับขายชั้นวางของในห้องน้ำ เจาะคนอยู่คอนโด เน้นปัญหาของรก พื้นที่น้อย และอยากให้สไตล์ภาษาฟังเหมือนคนแนะนำเพื่อน ไม่ขายตรงเกินไป"
+    </div>
+    <div class="section-body">ยิ่งคุณให้ข้อมูลเรื่องสินค้า คนดูเป้าหมาย ปัญหา และโทนภาษา ชัดเท่าไร AI ก็จะให้คำตอบที่เอาไปใช้ต่อได้จริงมากขึ้นเท่านั้น แต่สุดท้าย <strong>คุณต้องเป็นคนคัดเอง</strong></div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: Case Study -->
+  <div class="section">
+    <h2 class="section-title">Case Study — คลิปเดิม สินค้าเดิม แต่เปลี่ยนแค่ประโยคเปิด</h2>
+    <div class="section-body">สมมติมีครีเอเตอร์สองคนขายครีมกันแดดตัวเดียวกัน ภาพเหมือนกัน สินค้าเหมือนกัน ความยาวใกล้กัน — ต่างกันแค่ประโยคเปิด</div>
+    <div class="case-study">
+      <div class="case-header">ผลที่ต่างกัน — สินค้าเดียวกัน วันเดียวกัน</div>
+      <div class="case-row">
+        <div class="case-col">
+          <div class="case-col-label">Hook อ่อน</div>
+          <div class="case-hook">"วันนี้จะมารีวิวครีมกันแดดที่ซื้อมาจาก TikTok Shop นะคะ ราคา 189 บาท มาดูกันว่าดีไหม"</div>
+          <div class="case-result low">3,200</div>
+          <div class="case-note">ยอดวิว — ไม่ได้บอกว่าเกี่ยวกับใคร หรือช่วยอะไร</div>
+        </div>
+        <div class="case-col">
+          <div class="case-col-label">Hook แรง</div>
+          <div class="case-hook">"กันแดดราคา 189 บาทตัวนี้ เซ็นเซอร์ UV ชี้ว่าป้องกันแดดได้ดีกว่ากันแดดแบรนด์ดังราคา 1,200 — ดูผลทดสอบก่อนเลย"</div>
+          <div class="case-result high">210,000</div>
+          <div class="case-note">ยอดวิว — คนดูอยากรู้ผลลัพธ์ทันที</div>
+        </div>
+      </div>
+    </div>
+    <div class="stat-block">
+      <div class="stat-num">65×</div>
+      <div class="stat-label">ยอดวิวต่างกัน<br>แค่เพราะ Hook ต่างกัน</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION: Action Plan -->
+  <div class="section">
+    <h2 class="section-title">Action Plan — วิธีฝึก Hook ให้เก่งใน 30 นาทีวันนี้</h2>
+    <div class="section-body">การเข้าใจอย่างเดียว ยังไม่เปลี่ยนยอดวิว สิ่งที่เปลี่ยนผลลัพธ์คือการลงมือฝึก</div>
+    <div class="action-steps">
+      <div class="action-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-what">เลือกสินค้า 1 ชิ้น</div>
+          <div class="step-how">เอาสินค้าที่คุณอยากขายที่สุดมาก่อน ให้สมองโฟกัส</div>
+        </div>
+      </div>
+      <div class="action-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-what">เขียนปัญหา 3 ข้อของลูกค้า</div>
+          <div class="step-how">ลูกค้าเจ็บตรงไหน หงุดหงิดอะไร อยากได้อะไร — เข้าใจคนดูก่อน</div>
+        </div>
+      </div>
+      <div class="action-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-what">เลือก Hook 3 รูปแบบ</div>
+          <div class="step-how">เช่น แบบปัญหา แบบผลลัพธ์ แบบคำถาม — เตรียมหลายมุม</div>
+        </div>
+      </div>
+      <div class="action-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-what">เขียนประโยคเปิด 10 ประโยค</div>
+          <div class="step-how">สั้น ชัด ตรงปัญหา — สร้างคลังประโยคของตัวเอง</div>
+        </div>
+      </div>
+      <div class="action-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <div class="step-what">ลองใช้จริง 3 คลิป</div>
+          <div class="step-how">ใช้คนละ Hook แล้วดูผล เก็บข้อมูลจริง</div>
+        </div>
+      </div>
+      <div class="action-step">
+        <div class="step-num">6</div>
+        <div class="step-content">
+          <div class="step-what">จดว่าแบบไหนคนดูดีที่สุด</div>
+          <div class="step-how">ดูจากยอดดูต่อ เวลาการรับชม และคอมเมนต์ — หาแนวที่ใช่ของช่อง</div>
+        </div>
+      </div>
+    </div>
+    <div class="section-body">ถ้าคุณทำแค่นี้ภายในวันนี้ คุณจะนำหน้ามือใหม่ส่วนใหญ่ทันที เพราะคนส่วนใหญ่เดาสุ่ม แต่คุณกำลังฝึกอย่างมีระบบ</div>
+  </div>
+
+  <!-- CLOSER -->
+  <div class="closer">
+    <div class="closer-quote">
+      อย่าเริ่มจากสิ่งที่คุณอยากพูด<br>
+      ให้เริ่มจากประโยคที่ทำให้คนดูอยากฟัง
+    </div>
+    <div class="closer-body">
+      Hook ไม่ใช่ของตกแต่ง มันคือประตูหน้าคลิป<br>
+      ถ้าประตูปิด คนก็ไม่เข้า ต่อให้ข้างในดีแค่ไหนก็ไม่มีใครเห็น<br><br>
+      เริ่มฝึกตั้งแต่วันนี้ เขียน Hook 10 ประโยค เลือก 3 ประโยคที่คมที่สุด แล้วเอาไปใช้จริงในคลิปถัดไป
+    </div>
+    <div class="closer-cta">
+      ต่อไป: บทที่ 3 — ประโยคปิดท้ายคลิปที่ทำให้คนกดซื้อ กดติดตาม หรือทำตามที่คุณต้องการ
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
